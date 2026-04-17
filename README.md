@@ -217,7 +217,7 @@ This makes it:
 ## Project Structure (Simplified)
 
 ```
-/components
+/app/page.tsx
   TokenReceipt.tsx     → Main UI
 
 /helpers
