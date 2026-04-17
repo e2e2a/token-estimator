@@ -1,36 +1,269 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aragorn Pre-Flight Budgeter
 
-## Getting Started
+**Model-Aware Token Estimation Tool**
 
-First, run the development server:
+---
+
+## Overview
+
+Aragorn Pre-Flight Budgeter is a lightweight web application that helps you **estimate how many tokens your prompt will use before sending it to an AI model**.
+
+This is especially useful when working with large prompts, multiple files, or strict context limits.
+
+Unlike simple “character count ÷ 4” tools, this project uses a **calibrated estimation system** that:
+
+* Adapts to different **AI model families**
+* Accounts for different **content types** (code, JSON, markdown, etc.)
+* Provides:
+
+  * A **best estimate**
+  * A **safe upper bound** (to avoid going over limits)
+  * A **lower bound** (for optimization insight)
+
+---
+
+## Who is this for?
+
+You can use this tool even if you're not a developer.
+
+It’s useful if you:
+
+* Use AI tools (ChatGPT, Claude, etc.)
+* Work with long prompts or multiple files
+* Want to avoid “context limit exceeded” errors
+* Need predictable token budgeting
+
+---
+
+## Key Features
+
+### 1. Multi-Model Awareness
+
+Select a model like:
+
+* GPT series
+* Llama
+* Qwen
+
+The system automatically maps it to a **model profile** behind the scenes.
+
+---
+
+### 2. File-Based Context Simulation
+
+You can:
+
+* Add multiple files
+* Toggle which ones are included
+* See how each file affects total tokens
+
+---
+
+### 3. Smart Content Handling
+
+Each file is treated differently depending on type:
+
+* Code
+* Markdown
+* JSON
+* Plain text
+
+This improves accuracy significantly.
+
+---
+
+### 4. Token Prediction Range
+
+You don’t just get one number:
+
+* **Closest Prediction** → most realistic estimate
+* **Min** → optimistic lower bound
+* **Max Limit** → safe upper bound (important)
+
+---
+
+### 5. Optional Exact Mode
+
+Toggle:
+
+```
+Request Exact Tokenizer
+```
+
+If supported, it will attempt to use a real tokenizer instead of estimation.
+
+---
+
+## Tech Stack
+
+* Next.js (App Router)
+* React
+* TypeScript
+* CodeMirror (editor)
+* Custom token estimation engine
+
+---
+
+## Installation Guide (Simple)
+
+No `.env` setup required.
+
+### 1. Clone the project
+
+```bash
+git clone <your-repo-url>
+cd <your-project-folder>
+```
+
+---
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 3. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+### 4. Build for production
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## How to Use
 
-## Deploy on Vercel
+### Step 1: Select a Model
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Choose from the dropdown (e.g., GPT-4o, Llama 3, Qwen 2.5)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+### Step 2: Add Files
+
+* Toggle checkboxes to include/exclude files
+* Click a file to edit its content
+
+---
+
+### Step 3: Write Your Prompt
+
+Type your main instruction in the textarea
+
+Example:
+
+```
+Explain the auth logic.
+```
+
+---
+
+### Step 4: Read the Results
+
+On the right panel:
+
+* **Big number** = estimated tokens
+* **Min** = lower bound
+* **Max Limit** = safe upper bound
+
+Each item shows:
+
+* Token count
+* Content type
+* Byte size
+* Notes (if applicable)
+
+---
+
+## How It Works (Simple Explanation)
+
+Instead of guessing blindly, the system:
+
+1. Measures the **byte size** of your text
+2. Identifies the **content type** (code, JSON, etc.)
+3. Maps your model to a **model family**
+4. Uses a **calibrated ratio (bytes per token)**
+5. Computes:
+
+   * Estimated tokens
+   * Safe upper bound
+   * Lower bound
+
+This makes it:
+
+* Fast
+* Lightweight
+* Surprisingly accurate
+
+---
+
+## Project Structure (Simplified)
+
+```
+/components
+  TokenReceipt.tsx     → Main UI
+
+/helpers
+  token-estimator.ts   → Core logic
+
+/types
+  index.ts             → Type definitions
+```
+
+---
+
+## Important Notes
+
+* This is an **estimator**, not a guaranteed exact count
+* Tokenization differs between AI models
+* Always rely on **Max Limit** if you need safety
+
+---
+
+## Limitations
+
+* Exact tokenizer support depends on implementation
+* Mixed content (code + text + JSON) may vary slightly
+* Non-English text may have different token behavior
+
+---
+
+## Future Improvements
+
+* Better exact tokenizer integration
+* Custom calibration profiles
+* File upload support
+* API version
+
+---
+
+## Summary
+
+This tool helps you:
+
+* Avoid token overflows
+* Understand prompt cost
+* Build safer AI workflows
+
+Run it locally, paste your prompt, and instantly see how “expensive” it is in tokens.
+
+---
+
+
